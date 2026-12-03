@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloque Pausernas TDR | Danza y tradición</title>
+  <meta name="description" content="Bloque folclórico Pausernas TDR. Danza, música, color y tradición en cada presentación. Invítanos a tu evento.">
+  <meta name="theme-color" content="#07060a">
+  <meta name="author" content="Bloque Pausernas TDR">
+
+  <link rel="icon" href="imagenes/favicon.ico" sizes="any">
+  <link rel="icon" href="imagenes/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="imagenes/logo.png">
+
+  <!-- Redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bloque Pausernas TDR">
+  <meta property="og:title" content="Bloque Pausernas TDR | Danza y tradición">
+  <meta property="og:description" content="Bloque folclórico Pausernas TDR. Danza, música, color y tradición en cada presentación.">
+  <meta property="og:image" content="imagenes/og-image.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bloque Pausernas TDR">
+  <meta name="twitter:description" content="Danza, música, color y tradición en cada presentación.">
+  <meta name="twitter:image" content="imagenes/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PerformingGroup",
+    "name": "Bloque Pausernas TDR",
+    "description": "Bloque folclórico dedicado a la danza, la música y la difusión de la tradición.",
+    "logo": "imagenes/logo.png",
+    "foundingDate": "2023-10-06",
+    "sameAs": [
+      "https://www.facebook.com/BloquePausernasTDR",
+      "https://www.tiktok.com/@bloque_pausernas.tdr"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Bloque Pausernas TDR, ir al inicio">
+        <img class="brand__logo" id="brandLogo" src="imagenes/logo.png" alt="Logo del Bloque Pausernas TDR" width="56" height="56">
+        <span class="brand__text">
+          <span class="brand__name" id="brandName">Pausernas</span>
+          <span class="brand__sub" id="brandSub">Bloque folclórico</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
+          <li><a href="#presentaciones" class="nav__link">Presentaciones</a></li>
+          <li><a href="#integrantes" class="nav__link">Elenco</a></li>
+          <li><a href="#galeria" class="nav__link">Galería</a></li>
+          <li><a href="#contacto" class="nav__link nav__link--cta">Contáctanos</a></li>
+        </ul>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--amber" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="pill" data-hero="etiqueta">Bloque folclórico · Fundado el 6 de octubre de 2023</p>
+          <h1 class="hero__title">
+            <span data-hero="titulo">Pasión que baila,</span>
+            <em data-hero="titulo_destacado">tradición que vive</em>
+          </h1>
+          <p class="hero__text" data-hero="texto"></p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#presentaciones" data-hero-btn="principal">
+              <span>Ver presentaciones</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contacto" data-hero-btn="secundario">Contáctanos</a>
+          </div>
+
+          <ul class="hero__facts" id="heroFacts" aria-label="Datos del bloque"></ul>
+        </div>
+
+        <div class="hero__media">
+          <figure class="photo-card">
+            <div class="photo-card__frame">
+              <img id="heroPhoto" src="imagenes/hero-foto.jpg" alt="Integrantes del Bloque Pausernas TDR">
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__kicker" id="heroPhotoTitle">Bloque Pausernas TDR</span>
+              <span class="photo-card__sub" id="heroPhotoSub">Danza, color y tradición</span>
+            </figcaption>
+          </figure>
+
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="stamp__ring">
+              <defs><path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <text><textPath href="#stampPath" startOffset="0">PAUSERNAS TDR · FUNDADO 06·10·2023 · </textPath></text>
+            </svg>
+            <span class="stamp__dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack"></div>
+      </div>
+    </section>
+
+    <!-- ===================== NOSOTROS ===================== -->
+    <section class="section about" id="nosotros">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 class="section__title" id="aboutTitle">Sobre nosotros</h2>
+          <p class="section__lead" id="aboutIntro"></p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__media reveal">
+            <div class="about__img-wrap">
+              <img id="aboutImg" src="imagenes/nosotros.jpg" alt="Presentación del bloque folclórico">
+            </div>
+            <blockquote class="about__quote" id="aboutQuote"></blockquote>
+            <span class="about__badge">Est. 2023</span>
+          </div>
+
+          <div class="about__body">
+            <div id="aboutParagraphs" class="prose reveal"></div>
+            <div class="values" id="aboutValues"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRESENTACIONES ===================== -->
+    <section class="section shows" id="presentaciones">
+      <div class="container">
+        <div class="section__head section__head--left reveal">
+          <p class="eyebrow">Llevamos el show</p>
+          <h2 class="section__title" id="showsTitle">Presentaciones</h2>
+          <p class="section__lead" id="showsIntro"></p>
+        </div>
+
+        <div class="shows__grid" id="showsFormats"></div>
+
+        <div class="spaces" id="spacesBlock">
+          <div class="spaces__head reveal">
+            <h3 class="spaces__title">Espacios donde nos presentamos</h3>
+            <p class="spaces__hint">Nos adaptamos al escenario: calle, teatro, patio o salón.</p>
+          </div>
+          <div class="spaces__list" id="spacesList"></div>
+        </div>
+
+        <div class="events" id="eventsBlock" hidden>
+          <h3 class="events__title">Próximas fechas</h3>
+          <div class="events__list" id="eventsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTEGRANTES ===================== -->
+    <section class="section cast" id="integrantes">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">El equipo</p>
+          <h2 class="section__title" id="castTitle">El elenco</h2>
+          <p class="section__lead" id="castIntro"></p>
+        </div>
+        <div class="cast__grid" id="castGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERÍA ===================== -->
+    <section class="section gallery" id="galeria">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">En imágenes</p>
+          <h2 class="section__title" id="galleryTitle">Galería</h2>
+          <p class="section__lead" id="galleryIntro"></p>
+        </div>
+
+        <div class="filters reveal" id="galleryFilters" role="tablist" aria-label="Filtrar galería"></div>
+        <div class="gallery__grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="contact__card">
+          <div class="contact__intro reveal">
+            <p class="eyebrow">Hablemos</p>
+            <h2 class="section__title section__title--left" id="contactTitle">Contáctanos</h2>
+            <p class="section__lead section__lead--left" id="contactIntro"></p>
+
+            <div class="contact__social" id="contactSocial"></div>
+            <div class="contact__details" id="contactDetails"></div>
+          </div>
+
+          <div class="contact__form-wrap reveal">
+            <h3 class="form__title" id="formTitle">Escríbenos</h3>
+            <p class="form__text" id="formText"></p>
+
+            <form class="form" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="contacto">
+              <p class="form__honeypot" aria-hidden="true">
+                <label>No completar <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="nombre">Nombre completo</label>
+                  <input type="text" id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+                </div>
+                <div class="field">
+                  <label for="email">Correo electrónico</label>
+                  <input type="email" id="email" name="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="telefono">Teléfono o WhatsApp</label>
+                  <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="Opcional">
+                </div>
+                <div class="field">
+                  <label for="tipo">Tipo de evento</label>
+                  <select id="tipo" name="tipo">
+                    <option value="Entrada folclórica">Entrada folclórica</option>
+                    <option value="Festival o encuentro">Festival o encuentro</option>
+                    <option value="Evento privado">Evento privado</option>
+                    <option value="Acto cívico">Acto cívico</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Cuéntanos fecha, lugar y qué tienes en mente…"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--wide" id="formSubmit">
+                <span>Enviar mensaje</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </button>
+
+              <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#inicio" class="brand brand--footer">
+            <img class="brand__logo" src="imagenes/logo.png" alt="" width="56" height="56">
+            <span class="brand__text">
+              <span class="brand__name">Pausernas</span>
+              <span class="brand__sub">Bloque folclórico</span>
+            </span>
+          </a>
+          <p class="footer__text" id="footerText"></p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Enlaces del sitio">
+          <h3 class="footer__title">Explora</h3>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#presentaciones">Presentaciones</a></li>
+            <li><a href="#integrantes">Elenco</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__social">
+          <h3 class="footer__title">Síguenos</h3>
+          <div class="social" id="footerSocial"></div>
+          <p class="footer__cta">¿Nos invitas a tu evento?</p>
+          <a class="btn btn--ghost btn--sm" href="#contacto">Escríbenos</a>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">Pausernas<span> TDR</span></div>
+
+      <div class="footer__bottom">
+        <p id="copyright">© 2026 Bloque Pausernas TDR</p>
+        <p class="footer__credit">Hecho con pasión por la cultura</p>
+        <a class="footer__admin" href="admin/" rel="nofollow">Administración</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Cerrar">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Imagen anterior">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lbImage" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Imagen siguiente">&#8250;</button>
+  </div>
+
+  <script src="content/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

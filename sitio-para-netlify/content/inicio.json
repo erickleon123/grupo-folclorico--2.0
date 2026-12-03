@@ -1,0 +1,41 @@
+{
+  "etiqueta": "Bloque folclórico · Fundado el 6 de octubre de 2023",
+  "titulo": "Pasión que baila,",
+  "titulo_destacado": "tradición que vive",
+  "texto": "Somos un bloque folclórico que mantiene viva la tradición a través de la danza, la música y el color de nuestros trajes. Cada presentación es una fiesta de identidad.",
+  "boton_principal": {
+    "texto": "Ver presentaciones",
+    "enlace": "#presentaciones"
+  },
+  "boton_secundario": {
+    "texto": "Contáctanos",
+    "enlace": "#contacto"
+  },
+  "fondo": "imagenes/fondo-hero.svg",
+  "foto": "imagenes/hero-foto.jpg",
+  "foto_alt": "Integrantes del Bloque Pausernas TDR con trajes folclóricos",
+  "foto_titulo": "Bloque Pausernas TDR",
+  "foto_subtitulo": "Danza, color y tradición",
+  "datos": [
+    {
+      "valor": "2023",
+      "etiqueta": "Año de fundación"
+    },
+    {
+      "valor": "Danza + música",
+      "etiqueta": "En cada presentación"
+    },
+    {
+      "valor": "A pedido",
+      "etiqueta": "Presentaciones"
+    }
+  ],
+  "marquesina": [
+    "Tradición",
+    "Color",
+    "Pasión",
+    "Identidad",
+    "Cultura",
+    "Comunidad"
+  ]
+}

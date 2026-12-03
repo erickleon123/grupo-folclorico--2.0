@@ -1,0 +1,31 @@
+# Netlify · Bloque Pausernas TDR
+# Sitio estático: no hay paso de compilación, se publica la carpeta raíz.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Imágenes: caché de una semana (el panel puede reemplazar una foto con el mismo nombre)
+[[headers]]
+  for = "/imagenes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# El contenido editable nunca debe quedar cacheado
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+# El panel no se indexa
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

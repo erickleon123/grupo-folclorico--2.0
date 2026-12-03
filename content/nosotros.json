@@ -1,0 +1,29 @@
+{
+  "titulo": "Sobre nosotros",
+  "intro": "Un bloque joven con una misión clara: que nuestra tradición se baile y no se guarde.",
+  "parrafos": [
+    "El Bloque Pausernas TDR nació el 6 de octubre de 2023 con una idea sencilla: que la tradición no se guarde en una vitrina, sino que se baile en la calle, en la plaza y en cada escenario que nos abra sus puertas.",
+    "Desde entonces reunimos bailarines, músicos y familias alrededor del mismo propósito: cuidar el patrimonio que heredamos y compartirlo con orgullo. Ensayamos, cosemos, bordamos y armamos cada traje como parte de un mismo ritual.",
+    "Nuestro repertorio celebra el sincretismo de las danzas folclóricas: máscaras, plumas, bordados y ritmos que cuentan historias. Nos mueve la convicción de que la cultura se transmite bailando."
+  ],
+  "imagen": "imagenes/nosotros.jpg",
+  "imagen_alt": "Presentación del bloque folclórico en la plaza",
+  "cita": "La tradición no se hereda: se baila.",
+  "valores": [
+    {
+      "icono": "heart",
+      "titulo": "Pasión",
+      "texto": "Cada ensayo y cada presentación se hacen con el corazón."
+    },
+    {
+      "icono": "sparkles",
+      "titulo": "Identidad",
+      "texto": "Respetamos el origen y el significado de cada danza y de cada traje."
+    },
+    {
+      "icono": "users",
+      "titulo": "Comunidad",
+      "texto": "Somos un solo bloque: familias, bailarines y músicos que crecen juntos."
+    }
+  ]
+}

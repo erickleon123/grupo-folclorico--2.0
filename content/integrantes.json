@@ -1,0 +1,30 @@
+{
+  "titulo": "El elenco",
+  "intro": "Un bloque se sostiene en equipo. Estas son las áreas que hacen posible cada presentación.",
+  "integrantes": [
+    {
+      "nombre": "",
+      "rol": "Dirección general",
+      "descripcion": "Guía artística y coordinación del bloque: define el repertorio, los ensayos y el calendario de presentaciones.",
+      "foto": ""
+    },
+    {
+      "nombre": "",
+      "rol": "Cuerpo de baile",
+      "descripcion": "Bailarinas y bailarines que sostienen la coreografía, el ritmo y el brillo de cada presentación.",
+      "foto": ""
+    },
+    {
+      "nombre": "",
+      "rol": "Música y percusión",
+      "descripcion": "El pulso del bloque: tambores, instrumentos y sonido en vivo que marcan cada paso.",
+      "foto": ""
+    },
+    {
+      "nombre": "",
+      "rol": "Vestuario y caracterización",
+      "descripcion": "Bordados, máscaras, plumas y maquillaje: el detalle artesanal que hace única la danza.",
+      "foto": ""
+    }
+  ]
+}

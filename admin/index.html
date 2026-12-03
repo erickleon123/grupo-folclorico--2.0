@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administración · Bloque Pausernas TDR</title>
+  <link rel="icon" href="../imagenes/favicon.ico">
+  <style>
+    html, body { margin: 0; height: 100%; background: #07060a; }
+    body { display: grid; place-items: center; color: #f7f2ea; font-family: system-ui, sans-serif; }
+    .cargando { text-align: center; padding: 24px; }
+    .cargando img { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 18px; display: block; }
+    .cargando p { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #b9afa6; margin: 0; }
+    .cargando a { display: inline-block; margin-top: 14px; color: #ffc300; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="cargando">
+    <img src="../imagenes/logo.png" alt="Bloque Pausernas TDR">
+    <p>Cargando el panel de administración…</p>
+    <a href="../index.html">← Volver al sitio</a>
+  </div>
+
+  <!-- Panel de contenido: Decap CMS -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Quita la portada de carga cuando Decap ya está montado.
+    (function () {
+      var intentos = 0;
+      var timer = setInterval(function () {
+        if (window.CMS) {
+          clearInterval(timer);
+          var portada = document.querySelector(".cargando");
+          if (portada) portada.remove();
+          document.body.style.background = "#ffffff";
+        } else if (++intentos > 60) {
+          clearInterval(timer);
+          var texto = document.querySelector(".cargando p");
+          if (texto) texto.textContent = "No se pudo cargar el panel. Revisa tu conexión a internet.";
+        }
+      }, 250);
+    })();
+  </script>
+</body>
+</html>

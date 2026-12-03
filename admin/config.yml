@@ -1,0 +1,260 @@
+# =========================================================
+#  Panel de administración · Bloque Pausernas TDR
+#  Decap CMS sobre GitHub + Netlify (OAuth de Netlify)
+# =========================================================
+#
+#  ANTES DE USARLO:
+#  1. Cambia "CAMBIA-ESTO/pausernas-tdr" por tu usuario y repositorio reales.
+#  2. Cambia las URLs de site_url y display_url por tu dominio de Netlify.
+#  3. Sigue los pasos de DEPLOY.md (conectar GitHub y activar el proveedor OAuth).
+#
+#  Más info: https://decapcms.org/docs/github-backend/
+
+backend:
+  name: github
+  repo: CAMBIA-ESTO/pausernas-tdr
+  branch: main
+
+site_url: https://pausernas.netlify.app
+display_url: https://pausernas.netlify.app
+logo_url: /imagenes/logo.png
+
+publish_mode: simple
+
+media_folder: "imagenes/uploads"
+public_folder: "imagenes/uploads"
+
+collections:
+  # ---------------------------------------------------- PORTADA
+  - name: "portada"
+    label: "Portada (inicio)"
+    label_singular: "Portada"
+    description: "Primera pantalla del sitio: título, foto, botones y cinta de palabras."
+    files:
+      - name: "inicio"
+        label: "Portada"
+        file: "content/inicio.json"
+        fields:
+          - { name: "etiqueta", label: "Etiqueta superior", widget: "string", hint: "Ej.: Bloque folclórico · Fundado el 6 de octubre de 2023" }
+          - { name: "titulo", label: "Título principal (primera parte)", widget: "string" }
+          - { name: "titulo_destacado", label: "Título principal (parte destacada en color)", widget: "string" }
+          - { name: "texto", label: "Texto de presentación", widget: "text" }
+          - name: "boton_principal"
+            label: "Botón principal"
+            widget: "object"
+            fields:
+              - { name: "texto", label: "Texto", widget: "string" }
+              - { name: "enlace", label: "Enlace", widget: "string", hint: "Ej.: #presentaciones" }
+          - name: "boton_secundario"
+            label: "Botón secundario"
+            widget: "object"
+            fields:
+              - { name: "texto", label: "Texto", widget: "string" }
+              - { name: "enlace", label: "Enlace", widget: "string", hint: "Ej.: #contacto" }
+          - name: "fondo"
+            label: "Imagen de fondo del hero"
+            widget: "image"
+            required: false
+            hint: "Por defecto se usa el patrón andino (imagenes/fondo-hero.svg). Puedes subir una foto propia."
+          - { name: "foto", label: "Foto de la tarjeta", widget: "image", required: false }
+          - { name: "foto_alt", label: "Descripción de la foto (accesibilidad)", widget: "string", required: false }
+          - { name: "foto_titulo", label: "Título sobre la foto", widget: "string", required: false }
+          - { name: "foto_subtitulo", label: "Subtítulo sobre la foto", widget: "string", required: false }
+          - name: "datos"
+            label: "Datos destacados"
+            widget: "list"
+            fields:
+              - { name: "valor", label: "Valor", widget: "string" }
+              - { name: "etiqueta", label: "Etiqueta", widget: "string" }
+          - name: "marquesina"
+            label: "Palabras de la cinta animada"
+            widget: "list"
+            field: { name: "palabra", label: "Palabra", widget: "string" }
+
+  # ---------------------------------------------------- NOSOTROS
+  - name: "nosotros"
+    label: "Nosotros"
+    label_singular: "Nosotros"
+    description: "Historia del bloque, foto, cita y valores."
+    files:
+      - name: "nosotros"
+        label: "Sobre nosotros"
+        file: "content/nosotros.json"
+        fields:
+          - { name: "titulo", label: "Título de la sección", widget: "string" }
+          - { name: "intro", label: "Frase de entrada", widget: "text" }
+          - name: "parrafos"
+            label: "Párrafos"
+            widget: "list"
+            field: { name: "parrafo", label: "Párrafo", widget: "text" }
+          - { name: "imagen", label: "Foto de la sección", widget: "image", required: false }
+          - { name: "imagen_alt", label: "Descripción de la foto", widget: "string", required: false }
+          - { name: "cita", label: "Cita o lema", widget: "string", required: false, hint: "Se muestra sobre la foto. Déjalo vacío para ocultarlo." }
+          - name: "valores"
+            label: "Valores del bloque"
+            widget: "list"
+            fields:
+              - name: "icono"
+                label: "Icono"
+                widget: "select"
+                options:
+                  - { label: "Corazón", value: "heart" }
+                  - { label: "Destellos", value: "sparkles" }
+                  - { label: "Personas", value: "users" }
+                  - { label: "Tambor", value: "drum" }
+                  - { label: "Estrella", value: "star" }
+                  - { label: "Música", value: "music" }
+                  - { label: "Cámara", value: "camera" }
+                  - { label: "Calendario", value: "calendar" }
+              - { name: "titulo", label: "Título", widget: "string" }
+              - { name: "texto", label: "Texto", widget: "text" }
+
+  # ---------------------------------------------------- PRESENTACIONES
+  - name: "presentaciones"
+    label: "Presentaciones"
+    label_singular: "Presentación"
+    description: "Tipos de show, espacios y próximas fechas."
+    files:
+      - name: "presentaciones"
+        label: "Presentaciones y espacios"
+        file: "content/presentaciones.json"
+        fields:
+          - { name: "titulo", label: "Título de la sección", widget: "string" }
+          - { name: "intro", label: "Frase de entrada", widget: "text" }
+          - name: "formatos"
+            label: "Tipos de presentación"
+            widget: "list"
+            fields:
+              - name: "icono"
+                label: "Icono"
+                widget: "select"
+                options:
+                  - { label: "Tambor", value: "drum" }
+                  - { label: "Estrella", value: "star" }
+                  - { label: "Destellos", value: "sparkles" }
+                  - { label: "Calendario", value: "calendar" }
+                  - { label: "Música", value: "music" }
+                  - { label: "Personas", value: "users" }
+              - { name: "titulo", label: "Título", widget: "string" }
+              - { name: "texto", label: "Texto", widget: "text" }
+          - name: "espacios"
+            label: "Espacios donde se presentan"
+            widget: "list"
+            fields:
+              - { name: "nombre", label: "Nombre del espacio o tipo de lugar", widget: "string" }
+              - { name: "texto", label: "Descripción", widget: "text" }
+          - name: "eventos"
+            label: "Próximas fechas (opcional)"
+            widget: "list"
+            required: false
+            summary: "{{fields.fecha}} · {{fields.titulo}}"
+            fields:
+              - { name: "titulo", label: "Nombre del evento", widget: "string" }
+              - { name: "fecha", label: "Fecha", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { name: "hora", label: "Hora", widget: "string", required: false }
+              - { name: "lugar", label: "Espacio o lugar", widget: "string" }
+              - { name: "ciudad", label: "Ciudad", widget: "string", required: false }
+              - { name: "descripcion", label: "Descripción breve", widget: "text", required: false }
+
+  # ---------------------------------------------------- INTEGRANTES
+  - name: "integrantes"
+    label: "Elenco"
+    label_singular: "Integrante"
+    description: "Áreas del bloque o personas del elenco."
+    files:
+      - name: "integrantes"
+        label: "Elenco"
+        file: "content/integrantes.json"
+        fields:
+          - { name: "titulo", label: "Título de la sección", widget: "string" }
+          - { name: "intro", label: "Frase de entrada", widget: "text" }
+          - name: "integrantes"
+            label: "Integrantes o áreas"
+            widget: "list"
+            fields:
+              - { name: "nombre", label: "Nombre (opcional)", widget: "string", required: false, hint: "Si lo dejas vacío se muestra solo el rol." }
+              - { name: "rol", label: "Rol o área", widget: "string" }
+              - { name: "descripcion", label: "Descripción", widget: "text" }
+              - { name: "foto", label: "Foto (opcional)", widget: "image", required: false }
+
+  # ---------------------------------------------------- GALERÍA
+  - name: "galeria"
+    label: "Galería"
+    label_singular: "Foto"
+    description: "Fotos del bloque. Se pueden subir, ordenar y eliminar."
+    files:
+      - name: "galeria"
+        label: "Galería"
+        file: "content/galeria.json"
+        fields:
+          - { name: "titulo", label: "Título de la sección", widget: "string" }
+          - { name: "intro", label: "Frase de entrada", widget: "text" }
+          - name: "imagenes"
+            label: "Fotos"
+            widget: "list"
+            fields:
+              - { name: "imagen", label: "Imagen", widget: "image" }
+              - { name: "alt", label: "Descripción de la imagen", widget: "string", hint: "Texto que leen los lectores de pantalla." }
+              - { name: "categoria", label: "Categoría", widget: "string", hint: "Ej.: Presentación, Vestuario, Detrás del escenario" }
+
+  # ---------------------------------------------------- CONTACTO
+  - name: "contacto"
+    label: "Contacto"
+    label_singular: "Contacto"
+    description: "Datos de contacto, redes sociales y formulario."
+    files:
+      - name: "contacto"
+        label: "Contacto y redes"
+        file: "content/contacto.json"
+        fields:
+          - { name: "titulo", label: "Título de la sección", widget: "string" }
+          - { name: "intro", label: "Frase de entrada", widget: "text" }
+          - { name: "direccion", label: "Dirección", widget: "string", required: false, hint: "Déjalo vacío para ocultarlo." }
+          - { name: "telefono", label: "Teléfono", widget: "string", required: false }
+          - { name: "whatsapp", label: "WhatsApp", widget: "string", required: false, hint: "Con código de país. Ej.: +591 700 00000" }
+          - { name: "email", label: "Correo electrónico", widget: "string", required: false }
+          - { name: "horarios", label: "Horarios de ensayo", widget: "string", required: false }
+          - { name: "mapa", label: "Enlace de mapa (opcional)", widget: "string", required: false }
+          - name: "redes"
+            label: "Redes sociales"
+            widget: "list"
+            fields:
+              - { name: "nombre", label: "Nombre", widget: "string" }
+              - name: "icono"
+                label: "Icono"
+                widget: "select"
+                options:
+                  - { label: "Facebook", value: "facebook" }
+                  - { label: "Instagram", value: "instagram" }
+                  - { label: "TikTok", value: "tiktok" }
+                  - { label: "YouTube", value: "youtube" }
+                  - { label: "WhatsApp", value: "whatsapp" }
+              - { name: "url", label: "Enlace", widget: "string" }
+          - name: "formulario"
+            label: "Formulario"
+            widget: "object"
+            fields:
+              - { name: "titulo", label: "Título del formulario", widget: "string" }
+              - { name: "texto", label: "Texto de ayuda", widget: "text" }
+              - { name: "boton", label: "Texto del botón", widget: "string" }
+
+  # ---------------------------------------------------- AJUSTES
+  - name: "sitio"
+    label: "Ajustes del sitio"
+    label_singular: "Ajuste"
+    description: "Nombre, logo, SEO y textos del pie de página."
+    files:
+      - name: "sitio"
+        label: "Identidad y SEO"
+        file: "content/sitio.json"
+        fields:
+          - { name: "nombre", label: "Nombre completo", widget: "string" }
+          - { name: "marca", label: "Marca corta (menú)", widget: "string" }
+          - { name: "descriptor", label: "Descriptor", widget: "string", hint: "Ej.: Bloque folclórico" }
+          - { name: "fundacion", label: "Fecha de fundación", widget: "string" }
+          - { name: "logo", label: "Logo", widget: "image" }
+          - { name: "seo_titulo", label: "Título para buscadores", widget: "string" }
+          - { name: "seo_descripcion", label: "Descripción para buscadores", widget: "text" }
+          - { name: "footer_texto", label: "Texto del pie de página", widget: "text" }
+          - { name: "copyright", label: "Copyright", widget: "string" }
+          - { name: "credito", label: "Crédito", widget: "string" }

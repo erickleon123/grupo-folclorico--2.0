@@ -1,0 +1,27 @@
+{
+  "titulo": "Contáctanos",
+  "intro": "¿Quieres invitarnos a tu evento o estar en nuestras próximas presentaciones? Escríbenos y te respondemos con gusto.",
+  "direccion": "",
+  "telefono": "",
+  "whatsapp": "",
+  "email": "",
+  "horarios": "",
+  "mapa": "",
+  "redes": [
+    {
+      "nombre": "Facebook",
+      "icono": "facebook",
+      "url": "https://www.facebook.com/BloquePausernasTDR"
+    },
+    {
+      "nombre": "TikTok",
+      "icono": "tiktok",
+      "url": "https://www.tiktok.com/@bloque_pausernas.tdr"
+    }
+  ],
+  "formulario": {
+    "titulo": "Escríbenos",
+    "texto": "Cuéntanos qué tienes en mente: fecha, lugar y tipo de evento. Te responderemos lo antes posible.",
+    "boton": "Enviar mensaje"
+  }
+}

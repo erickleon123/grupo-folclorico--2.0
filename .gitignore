@@ -1,0 +1,12 @@
+node_modules/
+.preview/
+.tmpshot*/
+capturas/
+789086421_122112748617324328_3370772152553253238_n.jpg
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.netlify/
+pausernas-tdr-sitio.zip
+sitio-para-netlify/

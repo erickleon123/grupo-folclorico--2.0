@@ -1,0 +1,45 @@
+{
+  "titulo": "Presentaciones",
+  "intro": "Llevamos el bloque completo a donde nos inviten: calles, escenarios, festivales y celebraciones.",
+  "formatos": [
+    {
+      "icono": "drum",
+      "titulo": "Entradas folclóricas",
+      "texto": "Bloque completo con danza, música y vestuario tradicional para recorridos y entradas."
+    },
+    {
+      "icono": "star",
+      "titulo": "Festivales y encuentros",
+      "texto": "Coreografías preparadas para escenarios, festivales y encuentros culturales."
+    },
+    {
+      "icono": "sparkles",
+      "titulo": "Eventos privados",
+      "texto": "Aniversarios, bodas y celebraciones con el color y la energía del folclor."
+    },
+    {
+      "icono": "calendar",
+      "titulo": "Actos cívicos",
+      "texto": "Participaciones protocolares y actividades de difusión de nuestra cultura."
+    }
+  ],
+  "espacios": [
+    {
+      "nombre": "Plazas y calles",
+      "texto": "Donde la danza se encuentra con la gente y la fiesta se vuelve de todos."
+    },
+    {
+      "nombre": "Teatros y coliseos",
+      "texto": "Escenarios con luz, sonido y público para un espectáculo completo."
+    },
+    {
+      "nombre": "Colegios y universidades",
+      "texto": "Actividades de difusión cultural para nuevas generaciones."
+    },
+    {
+      "nombre": "Salones y eventos",
+      "texto": "Presentaciones a medida para celebraciones familiares y privadas."
+    }
+  ],
+  "eventos": []
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor rápido · Bloque Pausernas TDR</title>
+  <link rel="icon" href="../imagenes/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --negro: #07060a;
+      --panel: #100d14;
+      --linea: rgba(255, 255, 255, 0.1);
+      --texto: #f7f2ea;
+      --suave: #b9afa6;
+      --amarillo: #ffc300;
+      --naranja: #ff7a18;
+      --rojo: #ff2d3f;
+      --degradado: linear-gradient(100deg, #ffc300, #ff7a18 46%, #ff2d3f);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--negro);
+      color: var(--texto);
+      font-family: "Outfit", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--linea);
+      background: rgba(7, 6, 10, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(14px);
+    }
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .marca img { width: 42px; height: 42px; border-radius: 50%; }
+    .marca strong {
+      display: block;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .marca small { color: var(--suave); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
+    .volver {
+      color: var(--amarillo);
+      text-decoration: none;
+      font-size: .85rem;
+      border: 1px solid rgba(255, 195, 0, .35);
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: background .2s ease;
+    }
+    .volver:hover { background: rgba(255, 195, 0, .12); }
+
+    .aviso {
+      margin: 0;
+      padding: 12px 24px;
+      font-size: .85rem;
+      color: #ffe0b0;
+      background: rgba(255, 122, 24, .12);
+      border-bottom: 1px solid rgba(255, 122, 24, .25);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      min-height: 0;
+    }
+    aside {
+      border-right: 1px solid var(--linea);
+      padding: 18px 12px;
+      overflow-y: auto;
+    }
+    aside h2 {
+      margin: 0 0 12px 10px;
+      font-size: .68rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--suave);
+      font-weight: 600;
+    }
+    .seccion-boton {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 4px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--texto);
+      font: inherit;
+      font-size: .92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .seccion-boton:hover { background: rgba(255, 255, 255, .05); }
+    .seccion-boton.activa {
+      background: rgba(255, 122, 24, .14);
+      border-color: rgba(255, 195, 0, .35);
+    }
+    .punto {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--naranja);
+      opacity: 0;
+    }
+    .seccion-boton.modificada .punto { opacity: 1; }
+
+    .editor { display: flex; flex-direction: column; min-width: 0; padding: 20px 24px 28px; }
+    .editor__cabecera {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .editor h1 {
+      margin: 0;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .archivo { font-size: .78rem; color: var(--suave); }
+    .ayuda { margin: 0 0 14px; color: var(--suave); font-size: .86rem; line-height: 1.6; }
+    textarea {
+      flex: 1;
+      min-height: 380px;
+      width: 100%;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--linea);
+      background: #0b0910;
+      color: #f2ece4;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: .84rem;
+      line-height: 1.65;
+      resize: vertical;
+      tab-size: 2;
+    }
+    textarea:focus { outline: none; border-color: rgba(255, 179, 32, .6); box-shadow: 0 0 0 3px rgba(255, 122, 24, .15); }
+
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    button, .descargar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--linea);
+      background: rgba(255, 255, 255, .04);
+      color: var(--texto);
+      font: inherit;
+      font-size: .87rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    button:hover, .descargar:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 195, 0, .4); }
+    .principal {
+      background: var(--degradado);
+      border-color: transparent;
+      color: #1a0c03;
+      font-weight: 600;
+    }
+    .principal:hover { background: var(--degradado); filter: brightness(1.06); transform: translateY(-1px); }
+    .estado { font-size: .83rem; color: var(--suave); margin-left: auto; min-height: 1.2em; }
+    .estado.ok { color: #8ee6a8; }
+    .estado.error { color: #ff8a94; }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--linea); display: flex; gap: 8px; overflow-x: auto; padding: 12px; }
+      aside h2 { display: none; }
+      .seccion-boton { width: auto; white-space: nowrap; margin: 0; }
+      .editor { padding: 18px; }
+      .estado { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <img src="../imagenes/logo.png" alt="">
+      <div>
+        <strong>Editor rápido</strong>
+        <small>Bloque Pausernas TDR</small>
+      </div>
+    </div>
+    <a class="volver" href="../index.html">← Ver el sitio</a>
+  </header>
+
+  <p class="aviso">
+    Este editor funciona sin conexión a GitHub: guarda los cambios en tu navegador y te permite descargar los
+    archivos <code>.json</code>. Para publicar automáticamente en Netlify, usa el
+    <a href="index.html" style="color:#ffc300">panel completo</a> una vez conectado el repositorio.
+  </p>
+
+  <main>
+    <aside aria-label="Secciones del sitio">
+      <h2>Secciones</h2>
+      <div id="listaSecciones"></div>
+    </aside>
+
+    <section class="editor">
+      <div class="editor__cabecera">
+        <h1 id="tituloSeccion">Portada</h1>
+        <span class="archivo" id="archivoSeccion">content/inicio.json</span>
+      </div>
+      <p class="ayuda" id="ayudaSeccion"></p>
+
+      <textarea id="textoJson" spellcheck="false" aria-label="Contenido JSON de la sección"></textarea>
+
+      <div class="acciones">
+        <button class="principal" id="btnValidar" type="button">Validar y guardar</button>
+        <a class="descargar" id="btnDescargar" href="#" download>Descargar JSON</a>
+        <button id="btnRestaurar" type="button">Restaurar</button>
+        <span class="estado" id="estado" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="../content/datos.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const SECCIONES = [
+        { clave: "sitio", nombre: "Identidad y SEO", archivo: "sitio.json", ayuda: "Nombre del bloque, logo, textos para buscadores y pie de página." },
+        { clave: "inicio", nombre: "Portada", archivo: "inicio.json", ayuda: "Título principal, foto, botones, datos destacados y cinta de palabras." },
+        { clave: "nosotros", nombre: "Nosotros", archivo: "nosotros.json", ayuda: "Historia, párrafos, cita, foto y valores del bloque." },
+        { clave: "presentaciones", nombre: "Presentaciones", archivo: "presentaciones.json", ayuda: "Tipos de show, espacios donde se presentan y próximas fechas." },
+        { clave: "integrantes", nombre: "Elenco", archivo: "integrantes.json", ayuda: "Áreas del bloque o integrantes con su rol y foto." },
+        { clave: "galeria", nombre: "Galería", archivo: "galeria.json", ayuda: "Lista de fotos con su descripción y categoría." },
+        { clave: "contacto", nombre: "Contacto", archivo: "contacto.json", ayuda: "Dirección, teléfonos, correo, redes sociales y textos del formulario." }
+      ];
+
+      const LS = "pausernas:";
+      const lista = document.getElementById("listaSecciones");
+      const titulo = document.getElementById("tituloSeccion");
+      const archivo = document.getElementById("archivoSeccion");
+      const ayuda = document.getElementById("ayudaSeccion");
+      const area = document.getElementById("textoJson");
+      const estado = document.getElementById("estado");
+      const btnDescargar = document.getElementById("btnDescargar");
+
+      let datos = {};
+      let actual = SECCIONES[1];
+
+      function guardado(clave) {
+        try {
+          const crudo = localStorage.getItem(LS + clave);
+          return crudo ? JSON.parse(crudo) : null;
+        } catch (e) { return null; }
+      }
+
+      function resumen(clave) {
+        return guardado(clave) || datos[clave] || null;
+      }
+
+      function construirLista() {
+        lista.innerHTML = "";
+        SECCIONES.forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "seccion-boton" + (s.clave === actual.clave ? " activa" : "");
+          if (guardado(s.clave)) b.classList.add("modificada");
+          b.innerHTML = `<span>${s.nombre}</span><span class="punto"></span>`;
+          b.addEventListener("click", () => abrir(s));
+          lista.appendChild(b);
+        });
+      }
+
+      function pintar(clave) {
+        const valor = resumen(clave);
+        area.value = valor ? JSON.stringify(valor, null, 2) : "{}";
+        estado.className = "estado";
+        estado.textContent = "";
+        prepararDescarga(area.value);
+      }
+
+      function abrir(s) {
+        actual = s;
+        titulo.textContent = s.nombre;
+        archivo.textContent = "content/" + s.archivo;
+        ayuda.textContent = s.ayuda;
+        pintar(s.clave);
+        construirLista();
+        window.scrollTo({ top: 0 });
+      }
+
+      function prepararDescarga(texto) {
+        if (btnDescargar.href && btnDescargar.href.startsWith("blob:")) {
+          URL.revokeObjectURL(btnDescargar.href);
+        }
+        const blob = new Blob([texto], { type: "application/json;charset=utf-8" });
+        btnDescargar.href = URL.createObjectURL(blob);
+        btnDescargar.download = actual.archivo;
+      }
+
+      document.getElementById("btnValidar").addEventListener("click", () => {
+        try {
+          const obj = JSON.parse(area.value);
+          localStorage.setItem(LS + actual.clave, JSON.stringify(obj));
+          estado.className = "estado ok";
+          estado.textContent = "Guardado en este navegador. Recuerda descargar el archivo para publicarlo.";
+          prepararDescarga(JSON.stringify(obj, null, 2));
+          construirLista();
+        } catch (error) {
+          estado.className = "estado error";
+          estado.textContent = "JSON inválido: " + error.message;
+        }
+      });
+
+      document.getElementById("btnRestaurar").addEventListener("click", () => {
+        if (!confirm("¿Descartar los cambios de esta sección en el navegador?")) return;
+        localStorage.removeItem(LS + actual.clave);
+        pintar(actual.clave);
+        construirLista();
+        estado.className = "estado";
+        estado.textContent = "Se restauró la versión original.";
+      });
+
+      area.addEventListener("input", () => {
+        estado.className = "estado";
+        estado.textContent = "Cambios sin validar…";
+      });
+
+      // Carga del contenido
+      async function cargar() {
+        const respaldo = window.PAUSERNAS_DATOS || {};
+        try {
+          if (location.protocol === "file:") throw new Error("file");
+          const respuestas = await Promise.all(
+            SECCIONES.map((s) => fetch("../content/" + s.archivo).then((r) => {
+              if (!r.ok) throw new Error(r.status);
+              return r.json();
+            }))
+          );
+          SECCIONES.forEach((s, i) => { datos[s.clave] = respuestas[i]; });
+        } catch (error) {
+          SECCIONES.forEach((s) => { datos[s.clave] = respaldo[s.clave] || {}; });
+        }
+        abrir(actual);
+      }
+
+      cargar();
+    })();
+  </script>
+</body>
+</html>
