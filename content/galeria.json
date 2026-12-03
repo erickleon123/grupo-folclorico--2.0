@@ -8,29 +8,9 @@
       "categoria": "Presentación"
     },
     {
-      "imagen": "imagenes/galeria-2.jpg",
-      "alt": "Máscara con tocado de plumas y bailarina con traje tradicional",
-      "categoria": "Vestuario"
-    },
-    {
-      "imagen": "imagenes/galeria-3.jpg",
-      "alt": "Bordados y detalles del vestuario de las bailarinas",
-      "categoria": "Vestuario"
-    },
-    {
-      "imagen": "imagenes/galeria-4.jpg",
-      "alt": "Personaje con máscara y plumas durante la presentación",
-      "categoria": "Presentación"
-    },
-    {
-      "imagen": "imagenes/galeria-5.jpg",
-      "alt": "Rostro de la máscara tradicional del bloque",
-      "categoria": "Vestuario"
-    },
-    {
-      "imagen": "imagenes/galeria-6.jpg",
-      "alt": "Detalle de polleras y zapatos durante la presentación",
-      "categoria": "Detrás del escenario"
+      "imagen": "imagenes/uploads/png.png",
+      "alt": "bloque varones",
+      "categoria": "3 traje de presentacion"
     }
   ]
 }
