@@ -12,7 +12,7 @@
 
 backend:
   name: github
-  repo: CAMBIA-ESTO/pausernas-tdr
+  repo: erickleon123/grupo-folclorico--2.0
   branch: main
 
 site_url: https://pausernas.netlify.app
